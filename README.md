@@ -1,5 +1,7 @@
 # llm-provider
 
+接入大模型，可以鉴权路由、用户管理和数据整形。
+
 Model management platform for multi-protocol LLM provider routing.
 
 ## Stack
@@ -13,23 +15,16 @@ The backend lives in `backend`.
 
 ```bash
 cd backend
-mvn test
-mvn spring-boot:run
-```
-
-This workspace currently does not include Maven Wrapper files because dependency download was not run in this session. Generate wrapper files later with:
-
-```bash
-mvn -N wrapper:wrapper
+./mvnw test
+./mvnw spring-boot:run
 ```
 
 ## Frontend
 
-The management console scaffold lives in `frontend/provider-console`.
+The management console lives in `frontend/provider-console`.
 
 ```bash
 cd frontend/provider-console
 npm install
 npm run dev
 ```
-
