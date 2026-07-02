@@ -1,0 +1,16 @@
+.DS_Store
+target/
+build/
+node_modules/
+dist/
+.m2/
+.idea/
+.vscode/
+*.log
+.env
+.env.*
+*.db
+*.mv.db
+*.trace.db
+*.tsbuildinfo
+.codex-ui-*

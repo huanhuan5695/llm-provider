@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: llm-provider
+  datasource:
+    url: jdbc:h2:mem:llm_provider;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: embedded
+      schema-locations: classpath:db/migration/V1__initial_schema.sql
+      continue-on-error: true
+  h2:
+    console:
+      enabled: true
+  flyway:
+    enabled: true
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+llm-provider:
+  security:
+    root-username: root
+    root-password: ${LLM_PROVIDER_ROOT_PASSWORD:ChangeMe123!}
+    api-key-jwt-secret: ${LLM_PROVIDER_API_KEY_JWT_SECRET:dev-api-key-jwt-secret-change-me}
+    api-key-encryption-secret: ${LLM_PROVIDER_API_KEY_ENCRYPTION_SECRET:dev-api-key-encryption-secret-change-me}
+  http:
+    connect-timeout-seconds: 10
+    read-timeout-seconds: 120
+    write-timeout-seconds: 30
